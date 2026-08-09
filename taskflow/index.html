@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+  </div>
+
+  <nav class="sidebar hidden" id="sidebar" aria-label="Main menu">
+    <button type="button" class="side-btn" data-go="quote" data-i18n-aria="quotes" data-i18n-title="quotes" aria-label="Quotes" title="Quotes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+    </button>
+    <button type="button" class="side-btn" data-go="progress" data-i18n-aria="progress" data-i18n-title="progress" aria-label="Progress" title="Progress">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+    </button>
+    <button type="button" class="side-btn" data-go="add" data-i18n-aria="addTask" data-i18n-title="addTask" aria-label="Add Task" title="Add Task">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <button type="button" class="side-btn" data-go="tasks" data-i18n-aria="myTasks" data-i18n-title="myTasks" aria-label="My Tasks" title="My Tasks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    </button>
+    <button type="button" class="side-btn" data-go="calendar" data-i18n-aria="calendar" data-i18n-title="calendar" aria-label="Calendar" title="Calendar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    </button>
+    <button type="button" class="side-btn" data-go="categories" data-i18n-aria="categories" data-i18n-title="categories" aria-label="Categories" title="Categories">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.83z"/><path d="M7 7h.01"/></svg>
+    </button>
+    <div class="sidebar-spacer"></div>
+    <button type="button" class="side-btn" id="side-settings" data-i18n-aria="settings" data-i18n-title="settings" aria-label="Settings" title="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+    <button type="button" class="side-btn" id="side-logout" data-i18n-aria="logout" data-i18n-title="logout" aria-label="Log out" title="Log out">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+    </button>
+  </nav>
+
+  <div class="app">
+    <header class="app-header">
+      <h1 data-i18n="appTitle">Task Manager</h1>
+      <p class="tagline" data-i18n="tagline">Organize your day, one task at a time</p>
+      <p class="today-date" id="today-date"></p>
+      <div id="session-bar" class="session-bar hidden">
+        <span id="session-user"></span>
+        <div class="notif-wrap">
+          <button type="button" class="icon-btn notif-btn" id="notif-btn" data-i18n-aria="notifications" data-i18n-title="notifications" aria-label="Notifications" title="Notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-badge hidden" id="notif-badge">0</span>
+          </button>
+          <div class="notif-panel hidden" id="notif-panel">
+            <h3 data-i18n="notifications">Notifications</h3>
+            <ul id="notif-list" class="notif-list"></ul>
+            <p id="notif-empty" class="empty-state hidden" data-i18n="noNotifications">No notifications</p>
+          </div>
+        </div>
+        <button type="button" class="header-avatar" id="profile-btn" data-i18n-aria="profile" data-i18n-title="profile" aria-label="Profile" title="Profile"></button>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <div class="dashboard-main">
+        <section class="card search-card" id="sec-search">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="search" id="search-input" data-i18n-placeholder="searchPlaceholder" placeholder="Search tasks..." autocomplete="off">
+          </div>
+        </section>
+
+        <section class="card add-task-card" id="sec-add">
+          <h2 data-i18n="addNewTask">Add New Task</h2>
+          <form id="task-form" class="task-form">
+            <div class="form-row">
+              <input type="text" id="task-title" data-i18n-placeholder="taskTitlePlaceholder" placeholder="What needs to be done?" required maxlength="120" autocomplete="off">
+              <button type="submit" class="btn btn-primary" id="submit-btn" data-i18n="addTask">Add Task</button>
+            </div>
+            <div class="form-row form-row-options">
+              <div class="field">
+                <label for="task-status" data-i18n="status">Status</label>
+                <select id="task-status">
+                  <option value="not-started" data-i18n="notStarted">Not started</option>
+                  <option value="in-progress" data-i18n="inProgress">In progress</option>
+                  <option value="completed" data-i18n="completed">Completed</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="task-priority" data-i18n="priority">Priority</label>
+                <select id="task-priority">
+                  <option value="low" data-i18n="low">Low</option>
+                  <option value="medium" data-i18n="medium" selected>Medium</option>
+                  <option value="high" data-i18n="high">High</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="task-category" data-i18n="category">Category</label>
+                <input type="text" id="task-category" data-i18n-placeholder="categoryPlaceholder" placeholder="e.g. Work" maxlength="30" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="task-due" data-i18n="dueDate">Due date</label>
+                <input type="date" id="task-due">
+              </div>
+            </div>
+            <div class="field">
+              <label for="task-description" data-i18n="description">Description</label>
+              <textarea id="task-description" data-i18n-placeholder="descriptionPlaceholder" rows="2" maxlength="500" placeholder="Add a short description (optional)"></textarea>
+            </div>
+          </form>
+        </section>
+
+        <section class="card controls-card" id="sec-categories">
+          <div class="toolbar">
+            <select id="filter-status" class="filter">
+              <option value="all" data-i18n="all">All</option>
+              <option value="not-started" data-i18n="notStarted">Not started</option>
+              <option value="in-progress" data-i18n="inProgress">In progress</option>
+              <option value="completed" data-i18n="completed">Completed</option>
+            </select>
+            <select id="filter-priority" class="filter">
+              <option value="all" data-i18n="allPriorities">All priorities</option>
+              <option value="high" data-i18n="high">High</option>
+              <option value="medium" data-i18n="medium">Medium</option>
+              <option value="low" data-i18n="low">Low</option>
+            </select>
+            <select id="filter-category" class="filter">
+              <option value="all" data-i18n="allCategories">All categories</option>
+            </select>
+            <select id="sort-by" class="filter">
+              <option value="created" data-i18n="sortCreated">Sort: Created</option>
+              <option value="due" data-i18n="sortDue">Sort: Due date</option>
+              <option value="priority" data-i18n="sortPriority">Sort: Priority</option>
+              <option value="title" data-i18n="sortTitle">Sort: Title</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="stats" id="stats" aria-live="polite"></section>
+
+        <section class="card tasks-card" id="sec-tasks">
+          <ul id="task-list" class="task-list"></ul>
+          <p id="empty-state" class="empty-state hidden" data-i18n="noTasks">No tasks here yet. Add one above!</p>
+        </section>
+      </div>
+
+      <aside class="dashboard-side">
+        <section class="card quote-card" id="sec-quote">
+          <blockquote class="quote" id="quote-text"></blockquote>
+          <div class="quote-footer">
+            <cite id="quote-author"></cite>
+            <button type="button" class="icon-btn quote-refresh" id="quote-refresh" title="New quote" aria-label="New quote">&#8635;</button>
+          </div>
+        </section>
+
+        <section class="card progress-card" id="sec-progress">
+          <div class="progress-header">
+            <span data-i18n="overallProgress">Overall Progress</span>
+            <span id="progress-percent" class="progress-percent">0%</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </section>
+
+        <section class="card calendar-card" id="sec-calendar">
+          <div class="calendar-header">
+            <button type="button" class="icon-btn" id="cal-prev" data-i18n-aria="prevMonth" aria-label="Previous month">&#8249;</button>
+            <h2 id="calendar-title">Month</h2>
+            <button type="button" class="icon-btn" id="cal-next" data-i18n-aria="nextMonth" aria-label="Next month">&#8250;</button>
+          </div>
+          <div class="calendar-weekdays" id="calendar-weekdays"></div>
+          <div class="calendar-grid" id="calendar-grid"></div>
+          <div class="calendar-footer">
+            <span class="legend"><span class="legend-dot"></span><span data-i18n="hasTasks">Has tasks</span></span>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div id="login-screen" class="login-screen">
+    <div class="login-card card">
+      <h2 data-i18n="loginWelcome">Welcome to Task Manager</h2>
+      <p class="login-sub" data-i18n="loginSub">Log in or create an account to get started</p>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" id="tab-login" role="tab" aria-selected="true" data-i18n="login">Log In</button>
+        <button type="button" class="auth-tab" id="tab-register" role="tab" aria-selected="false" data-i18n="register">Register</button>
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <div class="field">
+          <label for="login-username" data-i18n="username">Username</label>
+          <input type="text" id="login-username" required maxlength="30" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="login-password" data-i18n="password">Password</label>
+          <input type="password" id="login-password" required maxlength="128" autocomplete="current-password">
+        </div>
+        <p id="auth-error" class="auth-error hidden" role="alert"></p>
+        <button type="submit" class="btn btn-primary auth-submit" id="auth-submit">Log In</button>
+        <button type="button" class="auth-link" id="forgot-btn" data-i18n="forgotPassword">Forgot password?</button>
+      </form>
+
+      <form id="reset-form" class="auth-form hidden">
+        <div class="field">
+          <label for="reset-username" data-i18n="username">Username</label>
+          <input type="text" id="reset-username" required maxlength="30" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="reset-password" data-i18n="newPassword">New password</label>
+          <input type="password" id="reset-password" required maxlength="128" autocomplete="new-password">
+        </div>
+        <div class="field">
+          <label for="reset-confirm" data-i18n="confirmNewPassword">Confirm new password</label>
+          <input type="password" id="reset-confirm" required maxlength="128" autocomplete="new-password">
+        </div>
+        <p id="reset-error" class="auth-error hidden" role="alert"></p>
+        <button type="submit" class="btn btn-primary auth-submit" id="reset-submit" data-i18n="resetPassword">Reset Password</button>
+        <button type="button" class="auth-link" id="back-to-login-btn" data-i18n="backToLogin">Back to log in</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-content settings-content">
+      <div class="settings-header">
+        <h2 id="settings-title" data-i18n="settings">Settings</h2>
+        <button type="button" class="icon-btn" id="close-settings" aria-label="Close">&#10005;</button>
+      </div>
+
+      <div class="settings-tabs" role="tablist">
+        <button type="button" class="settings-tab active" data-settings-tab="profile" role="tab" aria-selected="true" data-i18n="profile">Profile</button>
+        <button type="button" class="settings-tab" data-settings-tab="appearance" role="tab" aria-selected="false" data-i18n="appearance">Appearance</button>
+        <button type="button" class="settings-tab" data-settings-tab="language" role="tab" aria-selected="false" data-i18n="language">Language</button>
+      </div>
+
+      <div class="settings-pane" data-settings-pane="profile">
+        <div class="profile-box">
+          <div class="avatar" id="settings-avatar"></div>
+          <div>
+            <div class="profile-name" id="settings-username"></div>
+            <div class="profile-label" data-i18n="loggedInAs">Logged in as</div>
+          </div>
+        </div>
+
+        <h3 data-i18n="changePassword">Change Password</h3>
+        <form id="change-password-form" class="auth-form">
+          <div class="field">
+            <label for="cp-current" data-i18n="currentPassword">Current password</label>
+            <input type="password" id="cp-current" required maxlength="128" autocomplete="current-password">
+          </div>
+          <div class="field">
+            <label for="cp-new" data-i18n="newPassword">New password</label>
+            <input type="password" id="cp-new" required maxlength="128" autocomplete="new-password">
+          </div>
+          <div class="field">
+            <label for="cp-confirm" data-i18n="confirmNewPassword">Confirm new password</label>
+            <input type="password" id="cp-confirm" required maxlength="128" autocomplete="new-password">
+          </div>
+          <p id="cp-message" class="auth-error hidden" role="alert"></p>
+          <button type="submit" class="btn btn-primary auth-submit" id="cp-submit" data-i18n="updatePassword">Update Password</button>
+        </form>
+      </div>
+
+      <div class="settings-pane hidden" data-settings-pane="appearance">
+        <h3 data-i18n="theme">Theme</h3>
+        <div class="field">
+          <select id="theme-select">
+            <option value="light" data-i18n="light">Light</option>
+            <option value="dark" data-i18n="dark">Dark</option>
+            <option value="system" data-i18n="system">System</option>
+          </select>
+        </div>
+        <div class="toggle-row">
+          <label for="sound-toggle" data-i18n="soundEffects">Sound effects</label>
+          <input type="checkbox" id="sound-toggle">
+        </div>
+        <div id="sound-options" class="sound-options">
+          <div class="field">
+            <label for="sound-theme" data-i18n="soundTheme">Sound theme</label>
+            <select id="sound-theme">
+              <option value="default" data-i18n="themeDefault">Default</option>
+              <option value="soft" data-i18n="themeSoft">Soft</option>
+              <option value="retro" data-i18n="themeRetro">Retro</option>
+              <option value="echo" data-i18n="themeEcho">Echo</option>
+            </select>
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label for="volume-slider" data-i18n="volume">Volume</label>
+              <span id="volume-value">80%</span>
+            </div>
+            <input type="range" id="volume-slider" min="0" max="100" step="1" value="80">
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-pane hidden" data-settings-pane="language">
+        <h3 data-i18n="language">Language</h3>
+        <div class="field">
+          <select id="lang-select">
+            <option value="en">English</option>
+            <option value="es">Espa&ntilde;ol</option>
+            <option value="fr">Fran&ccedil;ais</option>
+            <option value="hi">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-content confirm-content">
+      <h2 id="confirm-title" data-i18n="deleteTask">Delete task</h2>
+      <p id="confirm-message" data-i18n="confirmDelete">Are you sure you want to delete this task? This cannot be undone.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="confirm-cancel" data-i18n="cancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-ok" data-i18n="delete">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="edit-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <div class="modal-content">
+      <h2 id="edit-modal-title" data-i18n="editTask">Edit Task</h2>
+      <form id="edit-form">
+        <div class="field">
+          <label for="edit-title" data-i18n="title">Title</label>
+          <input type="text" id="edit-title" required maxlength="120">
+        </div>
+        <div class="field">
+          <label for="edit-status" data-i18n="status">Status</label>
+          <select id="edit-status">
+            <option value="not-started" data-i18n="notStarted">Not started</option>
+            <option value="in-progress" data-i18n="inProgress">In progress</option>
+            <option value="completed" data-i18n="completed">Completed</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="edit-priority" data-i18n="priority">Priority</label>
+          <select id="edit-priority">
+            <option value="low" data-i18n="low">Low</option>
+            <option value="medium" data-i18n="medium">Medium</option>
+            <option value="high" data-i18n="high">High</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="edit-category" data-i18n="category">Category</label>
+          <input type="text" id="edit-category" maxlength="30">
+        </div>
+        <div class="field">
+          <label for="edit-description" data-i18n="description">Description</label>
+          <textarea id="edit-description" rows="3" maxlength="500"></textarea>
+        </div>
+        <div class="field">
+          <label for="edit-due" data-i18n="dueDate">Due date</label>
+          <input type="date" id="edit-due">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-edit" data-i18n="cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" data-i18n="saveChanges">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <aside class="streak-panel hidden" id="streak-panel" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+    <span class="streak-count" id="streak-count">0</span>
+    <span class="streak-label" data-i18n="streak">Streak</span>
+  </aside>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
